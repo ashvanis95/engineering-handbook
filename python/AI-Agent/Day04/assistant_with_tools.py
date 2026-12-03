@@ -1,7 +1,7 @@
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
-from tools import get_date_time, get_random_number, generate_password
+from tool_manager import execute_tool
 # Load configuration
 load_dotenv()
 
@@ -57,57 +57,23 @@ while True:
         print("\nAI  : Goodbye! Have a great day.")
         break
 
-    if "time" in user_input:
+    tool_result = execute_tool(user_input)
+    if tool_result:
         messages.append(
             {
                 "role": "user",
                 "content": user_input
             }
         )
-        ai_reply = get_date_time()
-        print("\nAI :", ai_reply)
+        print("\nAI :", tool_result)
         messages.append(
             {
                 "role": "assistant",
-                "content": ai_reply
+                "content": tool_result
             }
         )
         continue
 
-    if "password" in user_input:
-        messages.append(
-            {
-                "role": "user",
-                "content": user_input
-            }
-        )
-        ai_reply = generate_password()
-        print("\nAI :", ai_reply)
-        messages.append(
-            {
-                "role": "assistant",
-                "content": ai_reply
-            }
-        )
-        continue
-        
-    if "dice" in user_input:
-        messages.append(
-            {
-                "role": "user",
-                "content": user_input
-            }
-        )
-        ai_reply = get_random_number()
-        print("\nAI :", ai_reply)
-        messages.append(
-            {
-                "role": "assistant",
-                "content": ai_reply
-            }
-        )
-        continue
-    
     # Save the user's message
     messages.append(
         {
