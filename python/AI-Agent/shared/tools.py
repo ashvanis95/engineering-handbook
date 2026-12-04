@@ -2,7 +2,7 @@ from datetime import datetime
 import random
 import secrets
 import string
-
+import re
 
 def get_date_time():
     """Returns current date and time."""
@@ -29,6 +29,30 @@ def read_file(filename):
     except FileNotFoundError:
 
         return "Error: File not found."
+
+def read_file_content(filename):
+
+    try:
+
+        with open(filename, "r") as file:
+
+            return file.read()
+
+    except FileNotFoundError:
+
+        return "Error: File not found."
+
+
+def extract_filename(user_input):
+    pattern = r"[\w.-]+\.(?:txt|pdf)\b"
+
+    match = re.search(
+        pattern,
+        user_input,
+        re.IGNORECASE
+    )
+
+    return match.group() if match else None
     
     
     
