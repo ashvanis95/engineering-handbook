@@ -1,0 +1,12 @@
+Project Name:Smart Library Management System
+Description: A system for managing books and borrowers in a library.
+Project Duration: January 2026 - April 2026
+Technologies Used: Python, Flask, SQLite, HTML, CSS, JavaScript, Bootstrap
+Team Member: Ashvani, Vinay, Deepak, Ankit, Kartik, Abhinav
+Features: 
+- Add/Edit/Delete books
+- Add/Edit/Delete borrowers
+- Issue/Return books
+- Search books and borrowers
+- View book and borrower details
+- Generate reports
