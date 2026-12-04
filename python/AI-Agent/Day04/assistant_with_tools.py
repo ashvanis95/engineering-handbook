@@ -1,7 +1,7 @@
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
-from tool_manager import execute_tool
+from shared.tool_manager import execute_tool
 # Load configuration
 load_dotenv()
 
@@ -81,10 +81,6 @@ while True:
             "content": user_input
         }
     )
-
-    if user_input.lower() == "quit":
-        print("\nAI  : Goodbye! Have a great day.")
-        break
 
     response = client.chat.completions.create(
         model=os.getenv("MODEL"),
