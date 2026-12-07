@@ -30,3 +30,12 @@ emb2 = client.embeddings.create(
 # getting cosine similarity
 score = cosine_similarity(emb1, emb2)
 print("Similarity Score:", score)
+
+
+def create_embeddings(content):
+    embedding = client.embeddings.create(
+        model=os.getenv("EMBEDDING_MODEL"),
+        input=content
+    ).data[0].embedding
+
+    return embedding

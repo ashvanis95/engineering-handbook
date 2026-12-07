@@ -1,0 +1,1 @@
+MySQL is a relational database management system (RDBMS) based on SQL (Structured Query Language). It is widely used for web applications due to its reliability, performance, and ease of use. MySQL supports ACID transactions (Atomicity, Consistency, Isolation, Durability) and provides a wide range of features for database management.

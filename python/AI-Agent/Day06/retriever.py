@@ -1,20 +1,29 @@
 from pathlib import Path
 
-def load_document():
+def load_documents():
+
     documents = {}
+
     folder = Path("knowledge")
+
     for file in folder.glob("*.txt"):
-        documents[file.name] = file.read_text(encoding="utf-8")
+
+        documents[file.name] = file.read_text(
+            encoding="utf-8"
+        )
+
     return documents
 
-def retrieve_context(question: str):
-    documents = load_document()
+def retrieve(question):
 
-    words = question.lower().split()
+    documents = load_documents()
 
-    for doc_name, content in documents.items():
+    question = question.lower()
 
-        if any(word in content.lower() for word in words):
-            return doc_name, content
+    for filename, content in documents.items():
+
+        if question in content.lower():
+
+            return filename, content
 
     return None, None

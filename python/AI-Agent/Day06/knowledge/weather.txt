@@ -1,0 +1,1 @@
+Weather is the state of the atmosphere at a particular time and place, characterized by variables such as temperature, humidity, precipitation, wind speed, and cloud cover. It affects daily life, agriculture, transportation, and many other activities. Weather conditions can change rapidly, making accurate forecasting essential for planning and decision-making.
