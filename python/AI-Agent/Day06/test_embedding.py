@@ -3,6 +3,8 @@ from openai import OpenAI
 from dotenv import load_dotenv
 import os
 
+from similarity import cosine_similarity
+
 # Load environment variables from .env file
 load_dotenv()
 
@@ -12,13 +14,19 @@ client = OpenAI(
     api_key=os.getenv("API_KEY")
 )
 
+sentence1 = "Python is programming language"
+sentence2 = "Pizza is food."
 
-response = client.embeddings.create(
+emb1 = client.embeddings.create(
     model=os.getenv("EMBEDDING_MODEL"),
-    input="Python is a programming language",
-)
+    input=sentence1
+).data[0].embedding
 
-embedding = response.data[0].embedding
-print(type(embedding))
-print(len(embedding))
-print(embedding)
+emb2 = client.embeddings.create(
+    model=os.getenv("EMBEDDING_MODEL"),
+    input=sentence2
+).data[0].embedding
+
+# getting cosine similarity
+score = cosine_similarity(emb1, emb2)
+print("Similarity Score:", score)
