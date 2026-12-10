@@ -1,10 +1,24 @@
-from state import *
+from state import (
+    create_state,
+    add_action,
+    record_observation,
+    next_step,
+    can_continue,
+    finish
+)
 
 
 async def run_agent_loop(
-        user_request, planner, execute_action, format_answer, tools, client
+    user_request,
+    planner,
+    execute_action,
+    format_answer,
+    tools,
+    client
 ):
+
     state = create_state(user_request)
+# While can_continue: "This is the heart of our agent.“
 
     while can_continue(state):
         action = planner(state, tools)
@@ -14,14 +28,27 @@ async def run_agent_loop(
             finish(state, answer)
             break
 
-        obeservation = await execute_action(action, state, client)
+        observation = await execute_action(
+            action,
+            state,
+            client
+        )
+# We add that action in state
 
-        add_action(state, action)
+        add_action(
+            state,
+            action
+        )
+#    	We remember what happened.
 
         record_observation(
-            state, action, obeservation
+            state,
+            action,
+            observation
         )
+#	We move to the next iteration.
+     
 
         next_step(state)
 
-        return state
+    return state
