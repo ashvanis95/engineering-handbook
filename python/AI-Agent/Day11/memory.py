@@ -57,7 +57,7 @@ def save_memory(user_message, assistant_message):
     connection.commit()
     connection.close()
 
-def search_semantic_memories(query, top_k=3, threshold=0.60):
+def search_semantic_memories(query, top_k=3, threshold=0.20):
     query_embedding = create_embedding(query)
     connection = sqlite3.connect(DATABASE)
     cursor = connection.cursor()
@@ -82,7 +82,7 @@ def search_semantic_memories(query, top_k=3, threshold=0.60):
         if score >= threshold:
             results.append({
                 "user_message": user_message,
-                "assistant": assistant_message,
+                "assistant_message": assistant_message,
                 "created_at": created_at,
                 "score": score
             })
